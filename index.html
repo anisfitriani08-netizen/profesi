@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Mengenal Berbagai Profesi - TK IT Fajar Ilahi 2 Bengkong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F0;
+      --bg-sky: #E3F4FF;
+      --pink-clay: #FF8FB1;
+      --pink-dark: #E06A8E;
+      --blue-clay: #6EC6FF;
+      --blue-dark: #429EDB;
+      --yellow-clay: #FFD66B;
+      --yellow-dark: #E0B23E;
+      --green-clay: #7AE582;
+      --green-dark: #4EBA56;
+      --purple-clay: #C59BFF;
+      --purple-dark: #9B6CE0;
+      --orange-clay: #FFA66B;
+      --orange-dark: #DF7F3E;
+      --text-main: #3D354B;
+      --text-soft: #6D637E;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #FFF5E4 0%, #E6F6FF 50%, #F5EBFF 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* Claymorphism 3D Utilities */
+    .clay-card {
+      background: var(--white);
+      border-radius: 32px;
+      box-shadow: 
+        0 14px 28px rgba(61, 53, 75, 0.10),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.06),
+        inset 0 8px 14px rgba(255, 255, 255, 0.95);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .clay-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 26px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 28px;
+      font-size: 1.15rem;
+      color: #fff;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.18);
+      box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.12),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.18),
+        inset 0 6px 10px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+    }
+
+    .clay-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      filter: brightness(1.04);
+    }
+
+    .clay-btn:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .btn-pink { background: linear-gradient(145deg, #FF9EBC, var(--pink-clay)); }
+    .btn-blue { background: linear-gradient(145deg, #87D2FF, var(--blue-clay)); }
+    .btn-green { background: linear-gradient(145deg, #91F099, var(--green-clay)); }
+    .btn-yellow { background: linear-gradient(145deg, #FFE08A, var(--yellow-clay)); color: #59430B; text-shadow: none; }
+    .btn-purple { background: linear-gradient(145deg, #D3B2FF, var(--purple-clay)); }
+    .btn-orange { background: linear-gradient(145deg, #FFB887, var(--orange-clay)); }
+    .btn-white { background: #ffffff; color: var(--text-main); text-shadow: none; }
+
+    /* Top Bar */
+    .topbar {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .school-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 50px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06), inset 0 -3px 6px rgba(0,0,0,0.05);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--blue-dark);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-pill {
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      border-radius: 50px;
+    }
+
+    /* Container & Screens */
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Welcome Screen */
+    .welcome-box {
+      text-align: center;
+      padding: 36px 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7EB 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--pink-dark);
+      text-shadow: 0 4px 0 #FFE0EA;
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .welcome-subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: #E7F6FF;
+      display: inline-block;
+      padding: 8px 26px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 -3px 6px rgba(66,158,219,0.18);
+    }
+
+    .hero-characters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 16px auto 26px;
+      max-width: 780px;
+    }
+
+    .hero-bubble {
+      width: 105px;
+      height: 105px;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08), inset 0 -6px 10px rgba(0,0,0,0.08), inset 0 6px 10px rgba(255,255,255,0.9);
+      animation: float 3.2s ease-in-out infinite;
+    }
+    .hero-bubble:nth-child(2) { animation-delay: 0.4s; background: #FFE6EE; }
+    .hero-bubble:nth-child(3) { animation-delay: 0.8s; background: #E3F6FF; }
+    .hero-bubble:nth-child(4) { animation-delay: 1.2s; background: #FFF3D1; }
+    .hero-bubble:nth-child(5) { animation-delay: 1.6s; background: #E5FFE8; }
+    .hero-bubble:nth-child(1) { background: #F2E6FF; }
+
+    .hero-bubble span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text-main);
+    }
+
+    .name-input-box {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      background: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 26px;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.07);
+      border: 3px solid #FFE2EC;
+    }
+
+    .name-input-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    .name-input-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .start-btn-big {
+      font-size: 1.45rem;
+      padding: 20px 44px;
+      border-radius: 34px;
+    }
+
+    /* Main Menu Hub */
+    .hub-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hub-header h2 {
+      font-size: 2rem;
+      color: var(--text-main);
+    }
+
+    .student-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: #FFF2CC;
+      color: #6E5000;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .menu-icon-3d {
+      width: 96px;
+      height: 96px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.3rem;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.1), inset 0 -6px 10px rgba(0,0,0,0.12), inset 0 6px 10px rgba(255,255,255,0.7);
+    }
+
+    .menu-card h3 {
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .menu-card p {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 1. Mengenal Profesi */
+    .profesi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .prof-card {
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .prof-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .prof-avatar {
+      width: 115px;
+      height: 115px;
+      margin: 0 auto 12px;
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08), inset 0 -7px 12px rgba(0,0,0,0.09), inset 0 7px 12px rgba(255,255,255,0.9);
+    }
+
+    .prof-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .prof-tools-badge {
+      display: inline-block;
+      background: #F4F1FA;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    /* Modal Detail Profesi */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 37, 58, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-card {
+      max-width: 540px;
+      width: 100%;
+      padding: 30px 26px;
+      text-align: center;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 14px;
+      border-radius: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12), inset 0 -8px 14px rgba(0,0,0,0.1), inset 0 8px 14px rgba(255,255,255,0.9);
+    }
+
+    .modal-desc {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: #F9F7FC;
+      padding: 16px;
+      border-radius: 22px;
+      margin: 14px 0;
+      font-weight: 600;
+    }
+
+    .modal-tools {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: #E8F6FF;
+      padding: 12px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* 2. Tebak Profesi & 4. Kuis */
+    .game-panel {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .clue-stage {
+      width: 160px;
+      height: 160px;
+      margin: 12px auto 18px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #FFF5D6, #FFE49E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.2rem;
+      box-shadow: 0 14px 24px rgba(224,178,62,0.25), inset 0 -8px 14px rgba(0,0,0,0.08), inset 0 8px 14px rgba(255,255,255,0.9);
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 4px solid #EFEAF8;
+      border-radius: 26px;
+      padding: 18px 14px;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06), inset 0 -5px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-clay);
+    }
+
+    .option-card.correct {
+      background: #D9FFDC;
+      border-color: var(--green-dark);
+      color: #1B5E20;
+      animation: bounce 0.5s;
+    }
+
+    .option-card.wrong {
+      background: #FFE2E6;
+      border-color: var(--pink-dark);
+      color: #880E4F;
+      animation: shake 0.4s;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .feedback-banner {
+      min-height: 58px;
+      padding: 14px 20px;
+      border-radius: 22px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .fb-success { background: #DFFFE2; color: #1E6B24; }
+    .fb-retry { background: #FFF0D6; color: #8A5300; }
+
+    /* 3. Cocokkan Profesi */
+    .match-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .match-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .match-item {
+      background: #FFFFFF;
+      border: 4px solid #EAE4F5;
+      border-radius: 24px;
+      padding: 16px 18px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.06), inset 0 -5px 8px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .match-item.selected {
+      border-color: var(--blue-dark);
+      background: #E6F5FF;
+      transform: scale(1.03);
+    }
+
+    .match-item.matched {
+      border-color: var(--green-dark);
+      background: #DCFFDF;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .match-emoji {
+      font-size: 2.3rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: #F6F2FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 5. Cita-Citaku */
+    .dream-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .dream-card {
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid transparent;
+    }
+
+    .dream-card.chosen {
+      border-color: var(--pink-dark);
+      background: #FFF0F5;
+      transform: scale(1.05);
+    }
+
+    .dream-result {
+      max-width: 680px;
+      margin: 22px auto 0;
+      padding: 26px;
+      background: linear-gradient(145deg, #E8FFF0, #FFF9DB);
+      border-radius: 30px;
+      text-align: center;
+      border: 4px solid #96E6A1;
+      display: none;
+    }
+
+    .dream-result.show {
+      display: block;
+      animation: popIn 0.45s ease;
+    }
+
+    /* 6. Hasil Belajar */
+    .report-card {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 34px 26px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFF 100%);
+    }
+
+    .star-row {
+      font-size: 3.2rem;
+      margin: 10px 0 16px;
+      letter-spacing: 6px;
+    }
+
+    .report-table {
+      width: 100%;
+      margin: 18px 0;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 16px 20px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    .report-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 6px;
+      border-bottom: 2px dashed #EFEBF7;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .report-row:last-child {
+      border-bottom: none;
+    }
+
+    .score-pill {
+      background: var(--yellow-clay);
+      color: #5C4300;
+      padding: 4px 18px;
+      border-radius: 50px;
+      font-size: 1.35rem;
+    }
+
+    /* Teacher Settings Form */
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid #DCD4EC;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      top: -20px;
+      border-radius: 4px;
+      z-index: 2000;
+      pointer-events: none;
+      animation: fall 2.6s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="school-badge">
+      <span>🏫</span>
+      <span>TK IT FAJAR ILAHI 2 BENGKONG</span>
+    </div>
+    <div class="topbar-controls">
+      <button id="btnBgm" class="clay-btn btn-yellow icon-pill" onclick="toggleMusic()">🎵 Musik: ON</button>
+      <button id="btnVoice" class="clay-btn btn-blue icon-pill" onclick="toggleVoice()">🔊 Suara: ON</button>
+      <button class="clay-btn btn-white icon-pill" onclick="openModal('modalTeacher')">⚙️ Pengaturan Guru</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- SCREEN 0: HALAMAN PEMBUKA -->
+    <section id="screen-welcome" class="screen active">
+      <div class="clay-card welcome-box">
+        <div class="welcome-title">AYO MENGENAL PROFESI</div>
+        <div class="welcome-subtitle">✨ Aku Tahu Cita-Citaku ✨</div>
+
+        <div class="hero-characters">
+          <div class="hero-bubble">👩‍🏫<span>Guru</span></div>
+          <div class="hero-bubble">👨‍⚕️<span>Dokter</span></div>
+          <div class="hero-bubble">👮‍♂️<span>Polisi</span></div>
+          <div class="hero-bubble">👨‍🚒<span>Pemadam</span></div>
+          <div class="hero-bubble">👨‍✈️<span>Pilot</span></div>
+        </div>
+
+        <div class="name-input-box">
+          <label for="childNameInput">👋 Siapa nama hebatmu hari ini?</label>
+          <input type="text" id="childNameInput" placeholder="Ketik namamu di sini..." maxlength="30" />
+        </div>
+
+        <button class="clay-btn btn-pink start-btn-big" onclick="startLearning()">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: MENU UTAMA -->
+    <section id="screen-hub" class="screen">
+      <div class="hub-header">
+        <h2>Pilih Permainan Seru! 🎈</h2>
+        <div class="student-tag" id="displayStudentName">Halo, Anak Hebat!</div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="clay-card menu-card" onclick="goScreen('screen-mengenal')">
+          <div class="menu-icon-3d" style="background:#FFE3EC;">📚</div>
+          <h3>1. Mengenal Profesi</h3>
+          <p>Kenali 10 profesi hebat, tugas, dan alat kerjanya</p>
+        </div>
+
+        <div class="clay-card menu-card" onclick="initTebak()">
+          <div class="menu-icon-3d" style="background:#E0F4FF;">🔍</div>
+          <h3>2. Tebak Profesi</h3>
+          <p>Lihat gambar alat kerja dan tebak siapa pemiliknya</p>
+        </div>
+
+        <div class="clay-card menu-card" onclick="initCocokkan('alat')">
+          <div class="menu-icon-3d" style="background:#FFF2CC;">🧩</div>
+          <h3>3. Cocokkan Profesi</h3>
+          <p>Pasangkan gambar profesi dengan nama, tugas & alatnya</p>
+        </div>
+
+        <div class="clay-card menu-card" onclick="initKuis()">
+          <div class="menu-icon-3d" style="background:#E3FFE6;">🏆</div>
+          <h3>4. Kuis Interaktif</h3>
+          <p>Jawab 10 pertanyaan seru dan kumpulkan bintang</p>
+        </div>
+
+        <div class="clay-card menu-card" onclick="initCitaCita()">
+          <div class="menu-icon-3d" style="background:#F1E3FF;">🌟</div>
+          <h3>5. Cita-Citaku</h3>
+          <p>Pilih cita-cita impianmu saat sudah besar nanti</p>
+        </div>
+
+        <div class="clay-card menu-card" onclick="showHasilBelajar()">
+          <div class="menu-icon-3d" style="background:#FFE9D6;">🎖️</div>
+          <h3>6. Hasil Belajar</h3>
+          <p>Lihat nilai akhir dan simpan laporan ke guru</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MENU MENGENAL PROFESI -->
+    <section id="screen-mengenal" class="screen">
+      <div class="section-nav">
+        <div class="section-title">📚 Mengenal 10 Profesi</div>
+        <button class="clay-btn btn-purple" onclick="goScreen('screen-hub')">🏠 Menu Utama</button>
+      </div>
+      <div class="profesi-grid" id="profesiGrid"></div>
+    </section>
+
+    <!-- SCREEN 3: MENU TEBAK PROFESI -->
+    <section id="screen-tebak" class="screen">
+      <div class="section-nav">
+        <div class="section-title">🔍 Tebak Profesi</div>
+        <button class="clay-btn btn-purple" onclick="goScreen('screen-hub')">🏠 Menu Utama</button>
+      </div>
+      <div class="clay-card game-panel">
+        <div style="font-weight:700; color:var(--blue-dark);" id="tebakCounter">Soal 1 dari 10</div>
+        <div class="clue-stage" id="tebakClueEmoji">🩺</div>
+        <div class="question-text" id="tebakQuestion">Alat ini digunakan oleh siapa ya?</div>
+        <div class="options-grid" id="tebakOptions"></div>
+        <div id="tebakFeedback" class="feedback-banner"></div>
+        <div style="margin-top:16px;">
+          <button id="btnNextTebak" class="clay-btn btn-green" style="display:none;" onclick="nextTebak()">Soal Berikutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: MENU COCOKKAN PROFESI -->
+    <section id="screen-cocokkan" class="screen">
+      <div class="section-nav">
+        <div class="section-title">🧩 Cocokkan Profesi</div>
+        <button class="clay-btn btn-purple" onclick="goScreen('screen-hub')">🏠 Menu Utama</button>
+      </div>
+
+      <div class="match-tabs">
+        <button id="tabMatchNama" class="clay-btn btn-blue" onclick="initCocokkan('nama')">🏷️ Gambar & Nama</button>
+        <button id="tabMatchAlat" class="clay-btn btn-yellow" onclick="initCocokkan('alat')">🧰 Gambar & Alat</button>
+        <button id="tabMatchTugas" class="clay-btn btn-green" onclick="initCocokkan('tugas')">📋 Gambar & Tugas</button>
+      </div>
+
+      <p style="text-align:center; font-weight:700; color:var(--text-soft); margin-bottom:16px;">
+        👆 Ketuk atau seret gambar profesi di kiri ke pasangannya di sebelah kanan!
+      </p>
+
+      <div class="match-board">
+        <div class="match-col" id="matchLeftCol"></div>
+        <div class="match-col" id="matchRightCol"></div>
+      </div>
+
+      <div style="text-align:center; margin-top:22px;">
+        <div id="matchFeedback" class="feedback-banner" style="max-width:600px; margin:0 auto 14px;"></div>
+        <button class="clay-btn btn-orange" onclick="initCocokkan(currentMatchMode)">🔄 Acak Ulang Permainan</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: MENU KUIS INTERAKTIF -->
+    <section id="screen-kuis" class="screen">
+      <div class="section-nav">
+        <div class="section-title">🏆 Kuis Interaktif (10 Soal)</div>
+        <button class="clay-btn btn-purple" onclick="goScreen('screen-hub')">🏠 Menu Utama</button>
+      </div>
+      <div class="clay-card game-panel">
+        <div style="display:flex; justify-content:space-between; font-weight:700; color:var(--blue-dark);">
+          <span id="kuisCounter">Soal 1 / 10</span>
+          <span id="kuisScoreLive">Benar: 0 | Nilai: 0</span>
+        </div>
+        <div class="clue-stage" id="kuisEmoji" style="width:120px; height:120px; font-size:4rem;">❓</div>
+        <div class="question-text" id="kuisQuestion">Pertanyaan kuis muncul di sini</div>
+        <div class="options-grid" id="kuisOptions"></div>
+        <div id="kuisFeedback" class="feedback-banner"></div>
+        <div style="margin-top:16px;">
+          <button id="btnNextKuis" class="clay-btn btn-green" style="display:none;" onclick="nextKuis()">Lanjut ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: MENU CITA-CITAKU -->
+    <section id="screen-citacita" class="screen">
+      <div class="section-nav">
+        <div class="section-title">🌟 Cita-Citaku</div>
+        <button class="clay-btn btn-purple" onclick="goScreen('screen-hub')">🏠 Menu Utama</button>
+      </div>
+
+      <div class="clay-card" style="padding:26px; text-align:center;">
+        <h2 style="font-size:1.75rem; color:var(--pink-dark); margin-bottom:8px;">
+          "Jika sudah besar nanti, kamu ingin menjadi apa?"
+        </h2>
+        <p style="font-weight:600; color:var(--text-soft);">Pilih gambar profesi cita-citamu di bawah ini ya!</p>
+
+        <div class="dream-grid" id="dreamGrid"></div>
+
+        <div id="dreamResultBox" class="dream-result">
+          <div id="dreamChosenEmoji" style="font-size:4.5rem; margin-bottom:8px;">🌟</div>
+          <h3 id="dreamChosenTitle" style="font-size:1.5rem; color:var(--blue-dark); margin-bottom:8px;">Aku ingin menjadi ...</h3>
+          <p style="font-size:1.3rem; font-weight:700; color:#1E6B24; line-height:1.5;">
+            "Masyaa Allah! Semoga cita-citamu tercapai. Rajin belajar dan berdoa, ya!"
+          </p>
+          <div style="margin-top:18px;">
+            <button class="clay-btn btn-pink" onclick="showHasilBelajar()">🎖️ Lihat Hasil Belajarku</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: HALAMAN HASIL BELAJAR -->
+    <section id="screen-hasil" class="screen">
+      <div class="clay-card report-card">
+        <h2 style="font-size:2rem; color:var(--blue-dark);">🎖️ Sertifikat Hasil Belajar</h2>
+        <div class="star-row" id="reportStars">⭐⭐⭐</div>
+
+        <div class="report-table">
+          <div class="report-row">
+            <span>👦 Nama Anak:</span>
+            <span id="repName">-</span>
+          </div>
+          <div class="report-row">
+            <span>📝 Jumlah Soal Kuis:</span>
+            <span>10 Soal</span>
+          </div>
+          <div class="report-row">
+            <span>✅ Jawaban Benar:</span>
+            <span id="repCorrect">0 Soal</span>
+          </div>
+          <div class="report-row">
+            <span>🏆 Nilai Akhir:</span>
+            <span class="score-pill" id="repScore">0</span>
+          </div>
+          <div class="report-row">
+            <span>🌟 Profesi Disukai:</span>
+            <span id="repDream">Belum dipilih</span>
+          </div>
+        </div>
+
+        <p id="repMotivation" style="font-size:1.2rem; font-weight:700; color:#2E7D32; background:#E8F8EC; padding:16px; border-radius:20px; margin-bottom:18px;">
+          Masyaa Allah, anak hebat! Terus semangat belajar dan raih cita-citamu!
+        </p>
+
+        <div id="syncStatus" style="font-size:0.95rem; font-weight:700; color:var(--blue-dark); margin-bottom:18px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+          <button class="clay-btn btn-green" onclick="sendToGoogleSheets()">☁️ Kirim ke Spreadsheet</button>
+          <button class="clay-btn btn-yellow" onclick="resetAllGame()">🔄 ULANGI PERMAINAN</button>
+          <button class="clay-btn btn-pink" onclick="finishLearning()">🎉 SELESAI</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DETAIL PROFESI -->
+  <div id="modalProfesi" class="modal-overlay" onclick="if(event.target===this) closeModal('modalProfesi')">
+    <div class="clay-card modal-card">
+      <div class="modal-avatar" id="mAvatar">👩‍🏫</div>
+      <h2 id="mName" style="font-size:2rem; color:var(--pink-dark);">Guru</h2>
+      <div class="modal-desc" id="mDesc">Guru bertugas mengajar dan membimbing anak-anak belajar di sekolah.</div>
+      <div class="modal-tools" id="mTools">🧰 Alat kerja: Papan tulis, spidol, dan buku</div>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="clay-btn btn-blue" onclick="speakCurrentProfesi()">🔊 Dengarkan Suara</button>
+        <button class="clay-btn btn-pink" onclick="closeModal('modalProfesi')">✅ Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN GURU (INTEGRASI GOOGLE) -->
+  <div id="modalTeacher" class="modal-overlay" onclick="if(event.target===this) closeModal('modalTeacher')">
+    <div class="clay-card modal-card" style="max-width:600px;">
+      <h2 style="font-size:1.65rem; color:var(--blue-dark); margin-bottom:6px;">⚙️ Pengaturan Integrasi Google</h2>
+      <p style="font-size:0.92rem; color:var(--text-soft); margin-bottom:18px; font-weight:600;">
+        TK IT Fajar Ilahi 2 Bengkong — Konfigurasi Tautan Guru
+      </p>
+
+      <div class="form-group">
+        <label>1. URL Google Apps Script Web App (Untuk Simpan Nilai):</label>
+        <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/...../exec" />
+      </div>
+
+      <div class="form-group">
+        <label>2. Tautan Google Spreadsheet (Rekap Nilai Anak):</label>
+        <input type="url" id="cfgSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/....." />
+      </div>
+
+      <div class="form-group">
+        <label>3. Tautan Google Docs (Panduan Pembelajaran Guru):</label>
+        <input type="url" id="cfgDocsUrl" placeholder="https://docs.google.com/document/d/....." />
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px;">
+        <button class="clay-btn btn-green icon-pill" onclick="saveTeacherConfig()">💾 Simpan Pengaturan</button>
+        <button class="clay-btn btn-blue icon-pill" onclick="openConfiguredLink('sheet')">📊 Buka Google Spreadsheet</button>
+        <button class="clay-btn btn-yellow icon-pill" onclick="openConfiguredLink('docs')">📄 Buka Panduan Google Docs</button>
+        <button class="clay-btn btn-pink icon-pill" onclick="closeModal('modalTeacher')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA 10 PROFESI RAMAH ANAK TK
+    // ==========================================
+    const PROFESI_DATA = [
+      {
+        id: 'guru',
+        nama: 'Guru',
+        emoji: '👩‍🏫',
+        alatEmoji: '📚',
+        color: '#FFE3EC',
+        tugas: 'Mengajar, membimbing, dan mendidik anak-anak belajar di sekolah dengan penuh kasih sayang.',
+        tugasSingkat: 'Mengajar anak belajar di sekolah',
+        alat: 'Papan tulis, spidol, dan buku pelajaran'
+      },
+      {
+        id: 'dokter',
+        nama: 'Dokter',
+        emoji: '👨‍⚕️',
+        alatEmoji: '🩺',
+        color: '#E0F4FF',
+        tugas: 'Memeriksa dan mengobati orang yang sedang sakit agar kembali sehat dan ceria.',
+        tugasSingkat: 'Memeriksa dan mengobati orang sakit',
+        alat: 'Stetoskop, termometer, dan obat'
+      },
+      {
+        id: 'polisi',
+        nama: 'Polisi',
+        emoji: '👮‍♂️',
+        alatEmoji: '🚓',
+        color: '#E6EAFF',
+        tugas: 'Menjaga keamanan lingkungan serta mengatur lalu lintas di jalan raya agar tertib.',
+        tugasSingkat: 'Menjaga keamanan dan mengatur lalu lintas',
+        alat: 'Peluit, borgol, dan mobil patroli'
+      },
+      {
+        id: 'tentara',
+        nama: 'Tentara',
+        emoji: '🪖',
+        alatEmoji: '🛡️',
+        color: '#E3F7E4',
+        tugas: 'Melindungi dan menjaga keutuhan negara kita agar selalu aman dan damai.',
+        tugasSingkat: 'Melindungi dan menjaga keamanan negara',
+        alat: 'Seragam loreng, helm baja, dan teropong'
+      },
+      {
+        id: 'pemadam',
+        nama: 'Pemadam Kebakaran',
+        emoji: '👨‍🚒',
+        alatEmoji: '🚒',
+        color: '#FFE6DC',
+        tugas: 'Memadamkan api saat terjadi kebakaran dan menolong orang yang dalam bahaya.',
+        tugasSingkat: 'Memadamkan api saat kebakaran',
+        alat: 'Selang air, helm pelindung, dan mobil pemadam'
+      },
+      {
+        id: 'petani',
+        nama: 'Petani',
+        emoji: '👨‍🌾',
+        alatEmoji: '🌾',
+        color: '#FFF4D2',
+        tugas: 'Menanam dan merawat padi, sayur, serta buah-buahan di sawah dan kebun.',
+        tugasSingkat: 'Menanam padi, sayur, dan buah',
+        alat: 'Cangkul, caping, dan alat penyiram tanaman'
+      },
+      {
+        id: 'nelayan',
+        nama: 'Nelayan',
+        emoji: '🚣‍♂️',
+        alatEmoji: '🐟',
+        color: '#DCF7FF',
+        tugas: 'Pergi melaut untuk menangkap ikan segar yang bergizi bagi kita semua.',
+        tugasSingkat: 'Menangkap ikan di laut',
+        alat: 'Perahu, jaring ikan, dan pancing'
+      },
+      {
+        id: 'koki',
+        nama: 'Koki',
+        emoji: '👨‍🍳',
+        alatEmoji: '🍳',
+        color: '#FFF0F5',
+        tugas: 'Memasak berbagai makanan dan kue yang lezat serta sehat di dapur restoran.',
+        tugasSingkat: 'Memasak makanan yang lezat',
+        alat: 'Wajan, spatula, dan topi koki'
+      },
+      {
+        id: 'pilot',
+        nama: 'Pilot',
+        emoji: '👨‍✈️',
+        alatEmoji: '✈️',
+        color: '#E8F2FF',
+        tugas: 'Mengemudikan pesawat terbang untuk mengantar penumpang bepergian jauh dengan selamat.',
+        tugasSingkat: 'Mengemudikan pesawat terbang',
+        alat: 'Pesawat terbang, kemudi kokpit, dan headset'
+      },
+      {
+        id: 'doktergigi',
+        nama: 'Dokter Gigi',
+        emoji: '🦷',
+        alatEmoji: '🪥',
+        color: '#F1E6FF',
+        tugas: 'Memeriksa dan merawat kesehatan gigi agar gigi kita bersih, kuat, dan tidak sakit.',
+        tugasSingkat: 'Merawat dan memeriksa kesehatan gigi',
+        alat: 'Kaca mulut, sikat gigi, dan kursi periksa'
+      }
+    ];
+
+    // 10 Soal Kuis Interaktif
+    const KUIS_DATA = [
+      { emoji: '👩‍🏫', q: 'Siapakah yang bertugas mengajar anak-anak membaca dan berhitung di sekolah?', opts: ['Guru', 'Pilot', 'Nelayan'], ans: 'Guru' },
+      { emoji: '🩺', q: 'Profesi apa yang menggunakan stetoskop untuk memeriksa detak jantung pasien?', opts: ['Koki', 'Dokter', 'Petani'], ans: 'Dokter' },
+      { emoji: '🚒', q: 'Jika terjadi kebakaran, siapakah yang datang menyemprotkan air memadamkan api?', opts: ['Pemadam Kebakaran', 'Dokter Gigi', 'Pilot'], ans: 'Pemadam Kebakaran' },
+      { emoji: '✈️', q: 'Siapakah yang bertugas menerbangkan pesawat di angkasa?', opts: ['Tentara', 'Polisi', 'Pilot'], ans: 'Pilot' },
+      { emoji: '🌾', q: 'Siapakah yang menanam padi di sawah sehingga kita bisa makan nasi?', opts: ['Petani', 'Nelayan', 'Koki'], ans: 'Petani' },
+      { emoji: '🐟', q: 'Profesi apa yang berlayar menggunakan perahu dan jaring untuk menangkap ikan?', opts: ['Nelayan', 'Guru', 'Polisi'], ans: 'Nelayan' },
+      { emoji: '🍳', q: 'Siapakah yang memakai topi tinggi dan memasak makanan lezat di restoran?', opts: ['Koki', 'Tentara', 'Dokter'], ans: 'Koki' },
+      { emoji: '🚦', q: 'Siapakah yang bertugas mengatur lalu lintas di jalan raya agar tidak macet?', opts: ['Polisi', 'Petani', 'Koki'], ans: 'Polisi' },
+      { emoji: '🦷', q: 'Jika gigi kita berlubang atau sakit, kita harus periksa ke siapa?', opts: ['Dokter Gigi', 'Pilot', 'Nelayan'], ans: 'Dokter Gigi' },
+      { emoji: '🛡️', q: 'Profesi apa yang memakai seragam loreng dan bertugas menjaga keamanan negara?', opts: ['Tentara', 'Koki', 'Guru'], ans: 'Tentara' }
+    ];
+
+    // ==========================================
+    // STATE APLIKASI
+    // ==========================================
+    let state = {
+      childName: '',
+      voiceEnabled: true,
+      musicEnabled: true,
+      currentProfesi: null,
+      tebakIndex: 0,
+      tebakList: [],
+      kuisIndex: 0,
+      kuisCorrect: 0,
+      kuisAnswered: false,
+      chosenDream: '',
+      alreadySynced: false
+    };
+
+    // ==========================================
+    // WEB AUDIO API (MUSIK CERIA & EFEK SUARA)
+    // ==========================================
+    let audioCtx = null;
+    let bgmInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.18, type = 'sine', vol = 0.08) {
+      if (!state.musicEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function startBackgroundMusic() {
+      if (bgmInterval) clearInterval(bgmInterval);
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+      let step = 0;
+      bgmInterval = setInterval(() => {
+        if (state.musicEnabled && document.visibilityState === 'visible') {
+          playTone(melody[step % melody.length], 0.25, 'triangle', 0.025);
+          step++;
+        }
+      }, 650);
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12, 'sine', 0.12);
+      setTimeout(() => playTone(659.25, 0.12, 'sine', 0.12), 110);
+      setTimeout(() => playTone(783.99, 0.28, 'sine', 0.14), 220);
+    }
+
+    function playTryAgainSound() {
+      playTone(392.00, 0.16, 'triangle', 0.1);
+      setTimeout(() => playTone(349.23, 0.24, 'triangle', 0.1), 150);
+    }
+
+    function toggleMusic() {
+      state.musicEnabled = !state.musicEnabled;
+      const btn = document.getElementById('btnBgm');
+      btn.textContent = state.musicEnabled ? '🎵 Musik: ON' : '🔇 Musik: OFF';
+      if (state.musicEnabled) startBackgroundMusic();
+    }
+
+    // ==========================================
+    // TEXT-TO-SPEECH BAHASA INDONESIA
+    // ==========================================
+    function speak(text) {
+      if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.94;
+      utter.pitch = 1.15;
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang.includes('id'));
+      if (idVoice) utter.voice = idVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleVoice() {
+      state.voiceEnabled = !state.voiceEnabled;
+      const btn = document.getElementById('btnVoice');
+      btn.textContent = state.voiceEnabled ? '🔊 Suara: ON' : '🔈 Suara: OFF';
+      if (!state.voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else {
+        speak('Suara aktif!');
+      }
+    }
+
+    // ==========================================
+    // NAVIGASI HALAMAN
+    // ==========================================
+    function goScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      initAudio();
+      startBackgroundMusic();
+      const rawName = document.getElementById('childNameInput').value.trim();
+      state.childName = rawName || 'Anak Hebat TK';
+      document.getElementById('displayStudentName').textContent = `Halo, ${state.childName}! 👋`;
+      playSuccessSound();
+      speak(`Assalamualaikum ${state.childName}! Ayo kita belajar mengenal berbagai profesi!`);
+      goScreen('screen-hub');
+    }
+
+    // ==========================================
+    // 1. MENU MENGENAL PROFESI
+    // ==========================================
+    function renderProfesiGrid() {
+      const grid = document.getElementById('profesiGrid');
+      grid.innerHTML = PROFESI_DATA.map(p => `
+        <div class="clay-card prof-card" onclick="openProfesiDetail('${p.id}')">
+          <div class="prof-avatar" style="background:${p.color};">${p.emoji}</div>
+          <h3>${p.nama}</h3>
+          <div class="prof-tools-badge">${p.alatEmoji} ${p.alat.split(',')[0]}</div>
+          <div>
+            <button class="clay-btn btn-blue icon-pill">👀 Lihat Tugas</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProfesiDetail(id) {
+      const p = PROFESI_DATA.find(item => item.id === id);
+      if (!p) return;
+      state.currentProfesi = p;
+      document.getElementById('mAvatar').textContent = p.emoji;
+      document.getElementById('mAvatar').style.background = p.color;
+      document.getElementById('mName').textContent = p.nama;
+      document.getElementById('mDesc').textContent = p.tugas;
+      document.getElementById('mTools').textContent = `🧰 Alat kerja: ${p.alat}`;
+      openModal('modalProfesi');
+      speakCurrentProfesi();
+    }
+
+    function speakCurrentProfesi() {
+      const p = state.currentProfesi;
+      if (!p) return;
+      speak(`${p.nama}. ${p.tugas} Alat yang digunakan adalah ${p.alat}.`);
+    }
+
+    // ==========================================
+    // 2. MENU TEBAK PROFESI
+    // ==========================================
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function initTebak() {
+      state.tebakList = shuffle(PROFESI_DATA);
+      state.tebakIndex = 0;
+      goScreen('screen-tebak');
+      renderTebakQuestion();
+    }
+
+    function renderTebakQuestion() {
+      const target = state.tebakList[state.tebakIndex];
+      document.getElementById('tebakCounter').textContent = `Tebakan ${state.tebakIndex + 1} dari ${state.tebakList.length}`;
+      document.getElementById('tebakClueEmoji').textContent = target.alatEmoji;
+      document.getElementById('tebakQuestion').textContent = `Alat ini (${target.alat.split(',')[0]}) digunakan oleh profesi apa ya?`;
+      document.getElementById('tebakFeedback').className = 'feedback-banner';
+      document.getElementById('tebakFeedback').textContent = '';
+      document.getElementById('btnNextTebak').style.display = 'none';
+
+      const distractors = shuffle(PROFESI_DATA.filter(p => p.id !== target.id)).slice(0, 2);
+      const choices = shuffle([target, ...distractors]);
+
+      const optContainer = document.getElementById('tebakOptions');
+      optContainer.innerHTML = choices.map(c => `
+        <button class="option-card" onclick="checkTebak(this, '${c.id}', '${target.id}')">
+          <span style="font-size:2.8rem;">${c.emoji}</span>
+          <span>${c.nama}</span>
+        </button>
+      `).join('');
+
+      speak(`Alat ini adalah ${target.alat.split(',')[0]}. Digunakan oleh profesi apa ya?`);
+    }
+
+    function checkTebak(btn, chosenId, correctId) {
+      const fb = document.getElementById('tebakFeedback');
+      if (chosenId === correctId) {
+        btn.classList.add('correct');
+        document.querySelectorAll('#tebakOptions .option-card').forEach(b => b.disabled = true);
+        fb.className = 'feedback-banner fb-success';
+        fb.textContent = '🎉 Hebat! Jawabanmu benar!';
+        playSuccessSound();
+        spawnConfetti();
+        speak('Hebat! Jawabanmu benar!');
+        document.getElementById('btnNextTebak').style.display = 'inline-flex';
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback-banner fb-retry';
+        fb.textContent = '💪 Ayo coba lagi, kamu pasti bisa!';
+        playTryAgainSound();
+        speak('Ayo coba lagi, kamu pasti bisa!');
+      }
+    }
+
+    function nextTebak() {
+      state.tebakIndex++;
+      if (state.tebakIndex >= state.tebakList.length) {
+        state.tebakIndex = 0;
+        state.tebakList = shuffle(PROFESI_DATA);
+      }
+      renderTebakQuestion();
+    }
+
+    // ==========================================
+    // 3. MENU COCOKKAN PROFESI (KLIK & DRAG-DROP)
+    // ==========================================
+    let currentMatchMode = 'alat';
+    let selectedLeftId = null;
+    let matchedCount = 0;
+
+    function initCocokkan(mode = 'alat') {
+      currentMatchMode = mode;
+      selectedLeftId = null;
+      matchedCount = 0;
+      goScreen('screen-cocokkan');
+
+      const fb = document.getElementById('matchFeedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = '';
+
+      const subset = shuffle(PROFESI_DATA).slice(0, 5);
+      const rightSubset = shuffle(subset);
+
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      leftCol.innerHTML = subset.map(p => `
+        <div class="match-item" id="left-${p.id}" draggable="true"
+             ondragstart="onDragStart(event, '${p.id}')"
+             onclick="selectMatchLeft('${p.id}')">
+          <div class="match-emoji">${p.emoji}</div>
+          <div>${p.nama}</div>
+        </div>
+      `).join('');
+
+      rightCol.innerHTML = rightSubset.map(p => {
+        let label = p.nama;
+        let icon = '🏷️';
+        if (mode === 'alat') { label = p.alat.split(',')[0]; icon = p.alatEmoji; }
+        if (mode === 'tugas') { label = p.tugasSingkat; icon = '📋'; }
+        return `
+          <div class="match-item" id="right-${p.id}"
+               ondragover="event.preventDefault()"
+               ondrop="onDropMatch(event, '${p.id}')"
+               onclick="selectMatchRight('${p.id}')">
+            <div class="match-emoji">${icon}</div>
+            <div>${label}</div>
+          </div>
+        `;
+      }).join('');
+
+      speak('Ayo pasangkan gambar profesi di sebelah kiri dengan pasangannya di sebelah kanan!');
+    }
+
+    function selectMatchLeft(id) {
+      document.querySelectorAll('#matchLeftCol .match-item').forEach(el => el.classList.remove('selected'));
+      const el = document.getElementById('left-' + id);
+      if (el && !el.classList.contains('matched')) {
+        el.classList.add('selected');
+        selectedLeftId = id;
+        playTone(587.33, 0.1);
+      }
+    }
+
+    function onDragStart(ev, id) {
+      selectedLeftId = id;
+      ev.dataTransfer.setData('text/plain', id);
+    }
+
+    function onDropMatch(ev, rightId) {
+      ev.preventDefault();
+      const draggedId = ev.dataTransfer.getData('text/plain') || selectedLeftId;
+      evaluateMatch(draggedId, rightId);
+    }
+
+    function selectMatchRight(rightId) {
+      if (!selectedLeftId) {
+        speak('Pilih gambar profesi di sebelah kiri dulu ya!');
+        return;
+      }
+      evaluateMatch(selectedLeftId, rightId);
+    }
+
+    function evaluateMatch(leftId, rightId) {
+      const fb = document.getElementById('matchFeedback');
+      if (leftId === rightId) {
+        document.getElementById('left-' + leftId).classList.remove('selected');
+        document.getElementById('left-' + leftId).classList.add('matched');
+        document.getElementById('right-' + rightId).classList.add('matched');
+        selectedLeftId = null;
+        matchedCount++;
+        playSuccessSound();
+        fb.className = 'feedback-banner fb-success';
+        fb.textContent = '🎉 Hebat! Pasangannya cocok sekali!';
+        speak('Hebat! Pasangannya cocok!');
+        if (matchedCount === 5) {
+          spawnConfetti();
+          fb.textContent = '🏆 Luar biasa! Semua profesi berhasil dicocokkan!';
+          speak('Luar biasa! Semua profesi berhasil dicocokkan!');
+        }
+      } else {
+        playTryAgainSound();
+        fb.className = 'feedback-banner fb-retry';
+        fb.textContent = '💪 Belum cocok, ayo coba lagi!';
+        speak('Ayo coba lagi, kamu pasti bisa!');
+      }
+    }
+
+    // ==========================================
+    // 4. MENU KUIS INTERAKTIF (10 SOAL)
+    // ==========================================
+    function initKuis() {
+      state.kuisIndex = 0;
+      state.kuisCorrect = 0;
+      state.alreadySynced = false;
+      goScreen('screen-kuis');
+      renderKuisQuestion();
+    }
+
+    function renderKuisQuestion() {
+      state.kuisAnswered = false;
+      const item = KUIS_DATA[state.kuisIndex];
+      document.getElementById('kuisCounter').textContent = `Soal ${state.kuisIndex + 1} / ${KUIS_DATA.length}`;
+      document.getElementById('kuisScoreLive').textContent = `Benar: ${state.kuisCorrect} | Nilai: ${state.kuisCorrect * 10}`;
+      document.getElementById('kuisEmoji').textContent = item.emoji;
+      document.getElementById('kuisQuestion').textContent = item.q;
+      document.getElementById('kuisFeedback').className = 'feedback-banner';
+      document.getElementById('kuisFeedback').textContent = '';
+      document.getElementById('btnNextKuis').style.display = 'none';
+
+      const opts = shuffle(item.opts);
+      document.getElementById('kuisOptions').innerHTML = opts.map(opt => {
+        const prof = PROFESI_DATA.find(p => p.nama === opt);
+        return `
+          <button class="option-card" onclick="answerKuis(this, '${opt}', '${item.ans}')">
+            <span style="font-size:2.6rem;">${prof ? prof.emoji : '⭐'}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      speak(item.q);
+    }
+
+    function answerKuis(btn, chosen, correct) {
+      if (state.kuisAnswered) return;
+      state.kuisAnswered = true;
+      const fb = document.getElementById('kuisFeedback');
+
+      document.querySelectorAll('#kuisOptions .option-card').forEach(b => {
+        b.disabled = true;
+        if (b.textContent.includes(correct)) b.classList.add('correct');
+      });
+
+      if (chosen === correct) {
+        state.kuisCorrect++;
+        fb.className = 'feedback-banner fb-success';
+        fb.textContent = '🎉 Masyaa Allah! Jawabanmu benar!';
+        playSuccessSound();
+        spawnConfetti();
+        speak('Masyaa Allah! Jawabanmu benar!');
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback-banner fb-retry';
+        fb.textContent = `💡 Jawaban yang tepat adalah ${correct}. Tetap semangat ya!`;
+        playTryAgainSound();
+        speak(`Jawaban yang tepat adalah ${correct}. Tetap semangat ya!`);
+      }
+
+      document.getElementById('kuisScoreLive').textContent = `Benar: ${state.kuisCorrect} | Nilai: ${state.kuisCorrect * 10}`;
+      const nextBtn = document.getElementById('btnNextKuis');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = state.kuisIndex === KUIS_DATA.length - 1 ? '🎖️ Lihat Nilai Akhir' : 'Soal Berikutnya ➡️';
+    }
+
+    function nextKuis() {
+      state.kuisIndex++;
+      if (state.kuisIndex < KUIS_DATA.length) {
+        renderKuisQuestion();
+      } else {
+        showHasilBelajar();
+      }
+    }
+
+    // ==========================================
+    // 5. MENU CITA-CITAKU
+    // ==========================================
+    function initCitaCita() {
+      goScreen('screen-citacita');
+      const grid = document.getElementById('dreamGrid');
+      grid.innerHTML = PROFESI_DATA.map(p => `
+        <div class="clay-card dream-card ${state.chosenDream === p.nama ? 'chosen' : ''}" onclick="chooseDream('${p.nama}', '${p.emoji}')">
+          <div style="font-size:3.5rem; margin-bottom:6px;">${p.emoji}</div>
+          <div style="font-weight:700; font-size:1.15rem;">${p.nama}</div>
+        </div>
+      `).join('');
+      speak('Jika sudah besar nanti, kamu ingin menjadi apa? Pilih cita-citamu ya!');
+    }
+
+    function chooseDream(nama, emoji) {
+      state.chosenDream = nama;
+      document.querySelectorAll('.dream-card').forEach(c => {
+        c.classList.toggle('chosen', c.textContent.includes(nama));
+      });
+      const box = document.getElementById('dreamResultBox');
+      document.getElementById('dreamChosenEmoji').textContent = emoji;
+      document.getElementById('dreamChosenTitle').textContent = `Cita-citaku ingin menjadi ${nama}!`;
+      box.classList.add('show');
+      playSuccessSound();
+      spawnConfetti();
+      speak(`Masyaa Allah! Kamu ingin menjadi ${nama}. Semoga cita-citamu tercapai. Rajin belajar dan berdoa, ya!`);
+    }
+
+    // ==========================================
+    // 6. HALAMAN HASIL BELAJAR & GOOGLE SHEETS
+    // ==========================================
+    function showHasilBelajar() {
+      goScreen('screen-hasil');
+      const nilai = state.kuisCorrect * 10;
+      document.getElementById('repName').textContent = state.childName || 'Anak Hebat TK';
+      document.getElementById('repCorrect').textContent = `${state.kuisCorrect} dari 10 Soal`;
+      document.getElementById('repScore').textContent = nilai;
+      document.getElementById('repDream').textContent = state.chosenDream || 'Belum dipilih';
+
+      let stars = '⭐⭐⭐';
+      let msg = 'Masyaa Allah, luar biasa! Kamu anak yang cerdas dan rajin belajar!';
+      if (nilai < 60) {
+        stars = '⭐⭐';
+        msg = 'Alhamdulillah, kamu sudah berani mencoba! Ayo berlatih lagi agar makin hebat!';
+      }
+      document.getElementById('reportStars').textContent = stars;
+      document.getElementById('repMotivation').textContent = msg;
+
+      speak(`Selamat ${state.childName}! Nilai akhir kamu adalah ${nilai}. ${msg}`);
+      if (!state.alreadySynced) {
+        sendToGoogleSheets(true);
+      }
+    }
+
+    function resetAllGame() {
+      state.kuisIndex = 0;
+      state.kuisCorrect = 0;
+      state.chosenDream = '';
+      state.alreadySynced = false;
+      document.getElementById('dreamResultBox').classList.remove('show');
+      goScreen('screen-hub');
+      speak('Ayo kita main dan belajar lagi!');
+    }
+
+    function finishLearning() {
+      spawnConfetti();
+      playSuccessSound();
+      speak(`Terima kasih sudah belajar hari ini, ${state.childName}! Sampai jumpa lagi!`);
+      setTimeout(() => goScreen('screen-welcome'), 1400);
+    }
+
+    // ==========================================
+    // INTEGRASI GOOGLE SPREADSHEET & DOCS
+    // ==========================================
+    const STORAGE_KEYS = {
+      scriptUrl: 'tk_profesi_script_url',
+      sheetUrl: 'tk_profesi_sheet_url',
+      docsUrl: 'tk_profesi_docs_url'
+    };
+
+    function loadTeacherConfig() {
+      document.getElementById('cfgScriptUrl').value = localStorage.getItem(STORAGE_KEYS.scriptUrl) || '';
+      document.getElementById('cfgSheetUrl').value = localStorage.getItem(STORAGE_KEYS.sheetUrl) || '';
+      document.getElementById('cfgDocsUrl').value = localStorage.getItem(STORAGE_KEYS.docsUrl) || '';
+    }
+
+    function saveTeacherConfig() {
+      localStorage.setItem(STORAGE_KEYS.scriptUrl, document.getElementById('cfgScriptUrl').value.trim());
+      localStorage.setItem(STORAGE_KEYS.sheetUrl, document.getElementById('cfgSheetUrl').value.trim());
+      localStorage.setItem(STORAGE_KEYS.docsUrl, document.getElementById('cfgDocsUrl').value.trim());
+      alert('✅ Tautan Google Spreadsheet dan Google Docs berhasil disimpan!');
+    }
+
+    function openConfiguredLink(type) {
+      const url = type === 'sheet'
+        ? document.getElementById('cfgSheetUrl').value.trim()
+        : document.getElementById('cfgDocsUrl').value.trim();
+
+      if (!url) {
+        alert(`⚠️ Tautan Google ${type === 'sheet' ? 'Spreadsheet' : 'Docs'} belum diisi. Silakan tempel tautannya terlebih dahulu.`);
+        return;
+      }
+      window.open(url, '_blank');
+    }
+
+    async function sendToGoogleSheets(isAuto = false) {
+      const scriptUrl = localStorage.getItem(STORAGE_KEYS.scriptUrl);
+      const statusEl = document.getElementById('syncStatus');
+
+      if (!scriptUrl) {
+        if (!isAuto) {
+          statusEl.textContent = '⚠️ URL Google Apps Script belum diatur di menu Pengaturan Guru.';
+        }
+        return;
+      }
+
+      statusEl.textContent = '⏳ Menyimpan hasil belajar ke Google Spreadsheet...';
+
+      const payload = {
+        namaAnak: state.childName || 'Anak Hebat TK',
+        tanggalBelajar: new Date().toLocaleString('id-ID'),
+        jawabanBenar: state.kuisCorrect,
+        nilai: state.kuisCorrect * 10,
+        citaCita: state.chosenDream || '-'
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        state.alreadySynced = true;
+        statusEl.textContent = '✅ Hasil belajar berhasil terkirim ke Google Spreadsheet!';
+      } catch (err) {
+        statusEl.textContent = '❌ Gagal mengirim data. Periksa koneksi internet atau URL Apps Script.';
+      }
+    }
+
+    // ==========================================
+    // MODAL & CONFETTI HELPER
+    // ==========================================
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function spawnConfetti() {
+      const colors = ['#FF8FB1', '#6EC6FF', '#FFD66B', '#7AE582', '#C59BFF'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3200);
+      }
+    }
+
+    // Inisialisasi Awal
+    renderProfesiGrid();
+    loadTeacherConfig();
+  </script>
+</body>
+</html>
